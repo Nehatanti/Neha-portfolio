@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neha Tanti | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Neha Tanti, a BCA graduate from Durgapur focused on web development and data analytics. Visitors see skills, internships, projects, education and a contact form. Similar to a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F5F7FB; --surface:#FFFFFF; --ink:#1B2440; --muted:#56617F; --line:#D9DEEA;
+  --c1:#2F6FED; --c2:#12A594; --c3:#D9980B; --btn:#1B2440; --btn-ink:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#121830;--surface:#1B2444;--ink:#EEF1FA;--muted:#A5AFCB;--line:#2D3963;--c1:#6C9BFF;--c2:#3CCDB8;--c3:#F2BC3E;--btn:#EEF1FA;--btn-ink:#121830}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121830;--surface:#1B2444;--ink:#EEF1FA;--muted:#A5AFCB;--line:#2D3963;--c1:#6C9BFF;--c2:#3CCDB8;--c3:#F2BC3E;--btn:#EEF1FA;--btn-ink:#121830}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto}
+nav .brand{font:800 18px var(--head);margin-right:auto;text-decoration:none;white-space:nowrap}
+nav a.l{padding:6px 10px;text-decoration:none;color:var(--muted);font-size:15px;border-radius:6px;white-space:nowrap}
+nav a.l:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:14px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+h1{font-size:clamp(40px,8vw,76px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:22px}
+h3{font-size:20px}
+section{padding:64px 0}
+.hero{padding:48px 0 40px}
+.hero p.role{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:34em;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:600;border:2px solid var(--btn);cursor:pointer;font-size:16px;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.about{display:grid;gap:28px;grid-template-columns:1.6fr 1fr}
+.facts{margin:0;padding:0;list-style:none;border-left:3px solid var(--c2);padding-left:18px}
+.facts li{margin-bottom:12px}
+.facts b{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.skills{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sk h3{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.sk:nth-child(1) h3{color:var(--c1)} .sk:nth-child(2) h3{color:var(--c2)} .sk:nth-child(3) h3{color:var(--c3)}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 30px 26px}
+.job::before{content:"";position:absolute;left:-8px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--c1);border:3px solid var(--bg)}
+.job:nth-child(2)::before{background:var(--c2)}
+.when{color:var(--muted);font-size:15px;margin:2px 0 8px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:6px}
+.projects{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.proj{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c1);border-radius:12px;padding:22px}
+.proj:nth-child(2){border-top-color:var(--c3)}
+.proj .stack{color:var(--muted);font-size:15px;margin:6px 0 12px}
+.edu{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.edu div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.edu p{margin:6px 0 0;color:var(--muted)}
+form{display:grid;gap:12px;max-width:520px}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.err{color:#C0392B;font-size:14px;min-height:18px}
+:root[data-theme="dark"] .err{color:#FF8A7A}
+.cinfo{margin:0 0 22px;padding:0;list-style:none}
+.cinfo li{margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:15px}
+@media (max-width:720px){.about{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">Neha Tanti</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="#skills">Skills</a>
+      <a class="l" href="#experience">Experience</a>
+      <a class="l" href="#projects">Projects</a>
+      <a class="l" href="#education">Education</a>
+      <a class="l" href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Neha Tanti</h1>
+    <p class="role">BCA graduate who builds responsive PHP websites and turns messy data into clear patterns with Python. Open to a Software Development internship and available to join immediately.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I’m a BCA graduate (CGPA 7.76) with hands-on internships in web development and data analytics. I build responsive websites with HTML, CSS, JavaScript, Bootstrap and PHP, and I use Python to clean data, visualize it and find groups with K-Means clustering.</p>
+      <p>I’m a member of IEEE and the Computer Society of India, and I’m looking for a Software Development internship where I can keep learning and ship real work.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Based in</b>Durgapur, West Bengal</li>
+      <li><b>Availability</b>Immediate joiner</li>
+      <li><b>Languages spoken</b>English, Hindi, Bengali</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="sk"><h3>Languages and web</h3><div class="chips"><span>Python</span><span>Java</span><span>C</span><span>JavaScript</span><span>PHP</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>Responsive design</span></div></div>
+      <div class="sk"><h3>Databases and data</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Oracle</span><span>DBMS</span><span>Pandas</span><span>NumPy</span><span>Data cleaning</span><span>Visualization</span><span>K-Means</span></div></div>
+      <div class="sk"><h3>Tools and AI</h3><div class="chips"><span>Excel</span><span>Word</span><span>PowerPoint</span><span>Canva</span><span>Prompt engineering</span><span>Foundations of AI</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Internships</h2>
+    <div class="tl">
+      <div class="job">
+        <h3>Web Development Intern, Flexon Technologies</h3>
+        <p class="when">Jul 2025 to Aug 2025</p>
+        <ul class="pts">
+          <li>Updated and maintained live company websites using HTML, CSS, JavaScript and Bootstrap, improving layout consistency and responsiveness.</li>
+          <li>Worked with database-driven content using DBMS concepts to keep website data accurate and up to date.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Data Analytics Intern, IEEE</h3>
+        <p class="when">Jun 2025 to Jul 2025</p>
+        <ul class="pts">
+          <li>Cleaned and preprocessed datasets in Python (Pandas, NumPy), handling missing values and normalizing features.</li>
+          <li>Created visualizations to uncover patterns and used K-Means clustering to segment data into meaningful groups.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <h3>NGO Management Portal</h3>
+        <p class="stack">HTML, CSS, JavaScript, Bootstrap, PHP, SQL</p>
+        <ul class="pts">
+          <li>Built a responsive, multi-page NGO website with dynamic content and simple navigation for donors, volunteers and visitors.</li>
+          <li>Developed the PHP backend with database connectivity and used Bootstrap’s grid for a consistent look on mobile, tablet and desktop.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>Customer Segmentation using K-Means</h3>
+        <p class="stack">Python, Pandas, NumPy</p>
+        <ul class="pts">
+          <li>Cleaned and normalized a Kaggle customer dataset and visualized customer behavior patterns.</li>
+          <li>Applied K-Means to segment customers and interpreted the results to support targeted marketing decisions.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education and certifications</h2>
+    <div class="edu">
+      <div><h3>BCA</h3><p>Dr. B.C. Roy Academy of Professional Courses, Durgapur. CGPA 7.76</p><p>Class XII: 60% (2022). Class X: 70% (2020)</p></div>
+      <div><h3>Certifications</h3><p>Python Fundamentals, Foundation of AI, PostgreSQL, Prompt Engineering</p></div>
+      <div><h3>Memberships</h3><p>IEEE member. Computer Society of India (CSI) member</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact me</h2>
+    <ul class="cinfo">
+      <li>Email: <a href="mailto:nehatanti04@gmail.com">nehatanti04@gmail.com</a></li>
+      <li>Phone: <a href="tel:+918927974440">+91-8927974440</a></li>
+      <li>LinkedIn: <a href="https://linkedin.com/in/neha-tanti-b144a928b" target="_blank" rel="noopener">linkedin.com/in/neha-tanti-b144a928b</a></li>
+    </ul>
+    <form id="cf" novalidate>
+      <div><label for="n">Your name</label><input id="n" autocomplete="name"><div class="err" id="en"></div></div>
+      <div><label for="e">Your email</label><input id="e" type="email" autocomplete="email"><div class="err" id="ee"></div></div>
+      <div><label for="m">Message</label><textarea id="m" rows="4"></textarea><div class="err" id="em"></div></div>
+      <button class="btn" type="submit">Open email draft</button>
+      <div id="ok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Neha Tanti. Built with HTML, CSS and JavaScript.</div></footer>
+
+<script>
+// Theme toggle (kept in memory; follows the system setting until clicked)
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+
+// Contact form: validates, then opens the visitor's email app with a draft
+document.getElementById('cf').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim();
+  var ok=true;
+  function set(id,msg){document.getElementById(id).textContent=msg;if(msg)ok=false}
+  set('en',n?'':'Enter your name.');
+  set('ee',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?'':'Enter a valid email address, like name@example.com.');
+  set('em',m?'':'Write a short message.');
+  if(!ok)return;
+  var body=m+'\n\nFrom: '+n+' ('+e+')';
+  location.href='mailto:nehatanti04@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(body);
+  document.getElementById('ok').textContent='Your email app should open with the draft. Send it from there.';
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
